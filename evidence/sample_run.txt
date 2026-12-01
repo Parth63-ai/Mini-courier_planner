@@ -1,0 +1,52 @@
+
+====================================================================
+                    MINI-COURIER PLANNER
+====================================================================
+
+[1] PARCEL PRIORITIZATION - MERGE SORT
+ID      Destination     Weight   Value  Priority    Deadline
+------------------------------------------------------------
+P03     C                    5     110         5       10:15
+P01     A                    4      90         5       10:30
+P02     B                    6     130         4       11:00
+P08     C                    4      95         4       11:15
+P05     E                    7     160         4       11:30
+P07     A                    5     105         3       10:45
+P04     D                    3      70         3       12:00
+P06     F                    2      55         2       13:00
+
+[2] OPTIMAL PACKING - 0/1 KNAPSACK (DYNAMIC PROGRAMMING)
+Vehicle capacity : 15 kg
+Selected weight  : 15 kg
+Remaining capacity: 0 kg
+Total parcel value: 350
+Selected parcels : P03, P01, P08, P06
+Rejected parcels : P02, P05, P07, P04
+
+[3] DELIVERY ROUTE - DIJKSTRA + NEAREST-NEIGHBOR TSP
+Depot             : DEPOT
+Route             : DEPOT -> A -> C -> F -> DEPOT
+Total route length: 27 distance units
+Shortest-path legs:
+  DEPOT -> A
+  A -> B -> C
+  C -> E -> F
+  F -> E -> C -> DEPOT
+
+[4] THEORETICAL COMPLEXITY
+Merge Sort        : O(P log P)
+0/1 Knapsack      : O(P x C) time and space
+Dijkstra          : O((V + E) log V) per run
+Nearest Neighbor  : Repeated Dijkstra; heuristic TSP approximation
+P=parcels, C=capacity, V=locations, E=roads.
+====================================================================
+Spreadsheet runtime warmup failed during python startup
+Traceback (most recent call last):
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/patches/warm_spreadsheet_runtime_on_startup.py", line 26, in warm_spreadsheet_runtime_on_startup
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/spreadsheet_warmup.py", line 785, in warm_spreadsheet_runtime
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/spreadsheet_warmup.py", line 718, in _warm_feature_flows
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/spreadsheet_warmup.py", line 509, in _warm_drawing_and_image_flows
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/generated/interface/models.py", line 32861, in bring_to_front
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/rpc/remote.py", line 764, in __call__
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/rpc/client.py", line 175, in call
+artifact_tool.rpc.client.RemoteError: Element ordering requires an owning element collection.

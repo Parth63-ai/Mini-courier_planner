@@ -1,0 +1,1 @@
+matplotlib>=3.7  # Optional; needed only for runtime_chart.png
